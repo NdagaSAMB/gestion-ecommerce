@@ -1,0 +1,498 @@
+/* Design simplifié - 2 couleurs seulement */
+:root {
+    --primary-color: #212121;        /* Noir profond */
+    --secondary-color: #ff6b6b;      /* Rouge corail */
+    --text-light: #ffffff;           /* Blanc */
+    --text-dark: #212121;            /* Noir */
+    --bg-light: #f8f9fa;             /* Fond très clair */
+    --bg-white: #ffffff;             /* Blanc pur */
+    --border-light: #e9ecef;         /* Bordure très claire */
+}
+
+/* Reset et styles de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Header simplifié */
+.shein-header {
+    background: var(--primary-color);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.shein-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.shein-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.shein-logo:hover {
+    color: var(--secondary-color);
+}
+
+.shein-nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.shein-nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.shein-nav-menu a:hover {
+    color: var(--secondary-color);
+}
+
+/* Sidebar simplifié */
+.shein-sidebar {
+    background: var(--bg-white);
+    width: 250px;
+    min-height: calc(100vh - 70px);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    border-right: 1px solid var(--border-light);
+    position: fixed;
+    left: 0;
+    top: 70px;
+    z-index: 999;
+}
+
+.shein-sidebar-menu {
+    padding: 1rem 0;
+}
+
+.shein-sidebar-item {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.shein-sidebar-item:hover {
+    background: var(--bg-light);
+    border-left-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.shein-sidebar-item.active {
+    background: rgba(255,107,107,0.1);
+    border-left-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.shein-sidebar-item i {
+    margin-right: 0.75rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* Main content */
+.shein-main-content {
+    margin-left: 250px;
+    padding: 2rem;
+    min-height: calc(100vh - 70px);
+    background: var(--bg-light);
+}
+
+/* Cards simplifiées */
+.shein-card {
+    background: var(--bg-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+}
+
+.shein-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.shein-card-header {
+    background: var(--primary-color);
+    color: var(--text-light);
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.shein-card-body {
+    padding: 1.5rem;
+}
+
+/* Stats cards simplifiées */
+.shein-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.shein-stat-card {
+    background: var(--bg-white);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-light);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.shein-stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--secondary-color);
+}
+
+.shein-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.shein-stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    background: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.shein-stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+}
+
+.shein-stat-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Tables simplifiées */
+.shein-table-container {
+    background: var(--bg-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+}
+
+.shein-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.shein-table thead {
+    background: var(--primary-color);
+    color: var(--text-light);
+}
+
+.shein-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.shein-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+}
+
+.shein-table tbody tr:hover {
+    background: var(--bg-light);
+}
+
+.shein-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Boutons simplifiés - PAS DE SUPERPOSITION */
+.shein-btn {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.2rem;
+    /* PAS de position relative ou overflow pour éviter la superposition */
+}
+
+.shein-btn-primary {
+    background: var(--primary-color);
+    color: var(--text-light);
+}
+
+.shein-btn-primary:hover {
+    background: #000000;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.shein-btn-secondary {
+    background: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.shein-btn-secondary:hover {
+    background: #ff5252;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255,107,107,0.3);
+}
+
+.shein-btn-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.shein-btn-outline:hover {
+    background: var(--primary-color);
+    color: var(--text-light);
+    transform: translateY(-1px);
+}
+
+.shein-btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+}
+
+/* Forms simplifiés */
+.shein-form-group {
+    margin-bottom: 1rem;
+}
+
+.shein-form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.shein-form-control {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid var(--border-light);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: var(--bg-white);
+}
+
+.shein-form-control:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 2px rgba(255,107,107,0.1);
+}
+
+/* Badges simplifiés */
+.shein-badge {
+    padding: 0.3rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.shein-badge-success {
+    background: rgba(40,167,69,0.1);
+    color: #28a745;
+}
+
+.shein-badge-danger {
+    background: rgba(220,53,69,0.1);
+    color: #dc3545;
+}
+
+/* Product cards simplifiées */
+.shein-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.shein-product-card {
+    background: var(--bg-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-light);
+    transition: all 0.3s ease;
+}
+
+.shein-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.shein-product-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: var(--border-light);
+}
+
+.shein-product-info {
+    padding: 1.2rem;
+}
+
+.shein-product-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.shein-product-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.shein-product-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    /* Éviter la superposition */
+    align-items: center;
+}
+
+/* Animations simplifiées */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.shein-fade-in {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Responsive simplifié */
+@media (max-width: 768px) {
+    .shein-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .shein-sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .shein-main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .shein-navbar {
+        padding: 1rem;
+    }
+    
+    .shein-nav-menu {
+        display: none;
+    }
+    
+    .shein-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .shein-product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .shein-table {
+        font-size: 0.85rem;
+    }
+    
+    .shein-table th,
+    .shein-table td {
+        padding: 0.8rem;
+    }
+    
+    /* Éviter la superposition sur mobile */
+    .shein-product-actions {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    
+    .shein-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Toggle menu mobile */
+.shein-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .shein-menu-toggle {
+        display: block;
+    }
+}

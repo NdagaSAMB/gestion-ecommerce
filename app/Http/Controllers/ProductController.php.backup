@@ -1,0 +1,167 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Product;
+use App\Models\Category;
+use App\Models\StockMovement;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+class ProductController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = Product::with('category');
+
+        // Recherche par nom
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        // Filtre par catégorie
+        if ($request->filled('category')) {
+            $query->where('category_id', $request->category);
+        }
+
+        // Filtre par statut actif
+        if ($request->filled('active')) {
+            $query->where('is_active', $request->active === '1');
+        }
+
+        $products = $query->orderBy('name')->paginate(10);
+        $categories = Category::where('is_active', true)->orderBy('name')->get();
+        
+        return view('products.index', compact('products', 'categories'));
+    }
+
+    public function create()
+    {
+        $categories = Category::where('is_active', true)->orderBy('name')->get();
+        return view('products.create', compact('categories'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'price' => 'required|numeric|min:0',
+            'cost_price' => 'nullable|numeric|min:0',
+            'stock' => 'required|integer|min:0',
+            'min_stock' => 'required|integer|min:0',
+            'sku' => 'required|string|unique:products',
+            'category_id' => 'nullable|exists:categories,id',
+            'is_active' => 'boolean'
+        ]);
+
+        $product = Product::create($validated);
+
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('products', 'public');
+            $product->update(['image' => $imagePath]);
+        }
+
+        return redirect()->route('products.index')
+            ->with('success', 'Produit créé avec succès.');
+    }
+
+    public function show(Product $product)
+    {
+        $product->load('category', 'stockMovements');
+        return view('products.show', compact('product'));
+    }
+
+    public function edit(Product $product)
+    {
+        $categories = Category::where('is_active', true)->orderBy('name')->get();
+        return view('products.edit', compact('product', 'categories'));
+    }
+
+    public function update(Request $request, Product $product)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'price' => 'required|numeric|min:0',
+            'cost_price' => 'nullable|numeric|min:0',
+            'min_stock' => 'required|integer|min:0',
+            'category_id' => 'nullable|exists:categories,id',
+            'is_active' => 'boolean'
+        ]);
+
+        $oldStock = $product->stock;
+        $product->update($validated);
+
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('products', 'public');
+            $product->update(['image' => $imagePath]);
+        }
+
+        if ($request->has('stock') && $request->stock != $oldStock) {
+            StockMovement::create([
+                'product_id' => $product->id,
+                'type' => $request->stock > $oldStock ? 'in' : 'out',
+                'quantity' => abs($request->stock - $oldStock),
+                'previous_stock' => $oldStock,
+                'new_stock' => $request->stock,
+                'reason' => 'Ajustement manuel',
+                'notes' => 'Modification depuis le formulaire produit'
+            ]);
+        }
+
+        return redirect()->route('products.index')
+            ->with('success', 'Produit mis à jour avec succès.');
+    }
+
+    public function destroy(Product $product)
+    {
+        $product->delete();
+        return redirect()->route('products.index')
+            ->with('success', 'Produit supprimé avec succès.');
+    }
+
+    public function stockAdjustment(Request $request, Product $product)
+    {
+        $validated = $request->validate([
+            'quantity' => 'required|integer',
+            'type' => 'required|in:in,out,adjustment',
+            'reason' => 'required|string|max:255',
+            'notes' => 'nullable|string'
+        ]);
+
+        $oldStock = $product->stock;
+        $newStock = $validated['quantity'];
+
+        if ($validated['type'] === 'in') {
+            $newStock = $oldStock + $validated['quantity'];
+        } elseif ($validated['type'] === 'out') {
+            $newStock = max(0, $oldStock - $validated['quantity']);
+        }
+
+        StockMovement::create([
+            'product_id' => $product->id,
+            'type' => $validated['type'],
+            'quantity' => $validated['quantity'],
+            'previous_stock' => $oldStock,
+            'new_stock' => $newStock,
+            'reason' => $validated['reason'],
+            'notes' => $validated['notes']
+        ]);
+
+        $product->update(['stock' => $newStock]);
+
+        return redirect()->back()
+            ->with('success', 'Mouvement de stock enregistré avec succès.');
+    }
+
+    public function lowStock()
+    {
+        $products = Product::whereRaw('stock <= min_stock')
+            ->with('category')
+            ->orderBy('stock')
+            ->paginate(10);
+
+        return view('products.low-stock', compact('products'));
+    }
+}

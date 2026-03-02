@@ -1,0 +1,571 @@
+/* Design inspiré de SHEIN - Moderne et tendance */
+:root {
+    --shein-primary: #212121;        /* Noir profond SHEIN */
+    --shein-accent: #ff6b6b;          /* Rouge corail tendance */
+    --shein-secondary: #f8f9fa;       /* Blanc cassé */
+    --shein-gray: #6c757d;           /* Gris doux */
+    --shein-light: #e9ecef;          /* Gris très clair */
+    --shein-success: #28a745;        /* Vert succès */
+    --shein-warning: #ffc107;        /* Jaune ambre */
+    --shein-info: #17a2b8;           /* Bleu info */
+}
+
+/* Reset et styles de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--shein-secondary);
+    color: var(--shein-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Header style SHEIN */
+.shein-header {
+    background: var(--shein-primary);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid var(--shein-accent);
+}
+
+.shein-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.shein-logo {
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    letter-spacing: -1px;
+    transition: all 0.3s ease;
+}
+
+.shein-logo:hover {
+    color: var(--shein-accent);
+    transform: scale(1.05);
+}
+
+.shein-nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.shein-nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.shein-nav-menu a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--shein-accent);
+    transition: width 0.3s ease;
+}
+
+.shein-nav-menu a:hover::after {
+    width: 100%;
+}
+
+.shein-nav-menu a:hover {
+    color: var(--shein-accent);
+}
+
+/* Sidebar style SHEIN */
+.shein-sidebar {
+    background: white;
+    width: 280px;
+    min-height: calc(100vh - 80px);
+    box-shadow: 2px 0 20px rgba(0,0,0,0.08);
+    border-right: 1px solid var(--shein-light);
+    position: fixed;
+    left: 0;
+    top: 80px;
+    z-index: 999;
+    overflow-y: auto;
+}
+
+.shein-sidebar-header {
+    padding: 2rem 1.5rem;
+    border-bottom: 1px solid var(--shein-light);
+    background: linear-gradient(135deg, var(--shein-primary), #333);
+}
+
+.shein-sidebar-title {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.shein-sidebar-subtitle {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+}
+
+.shein-sidebar-menu {
+    padding: 1rem 0;
+}
+
+.shein-sidebar-item {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--shein-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+    position: relative;
+}
+
+.shein-sidebar-item:hover {
+    background: var(--shein-light);
+    border-left-color: var(--shein-accent);
+    color: var(--shein-accent);
+    padding-left: 2rem;
+}
+
+.shein-sidebar-item.active {
+    background: rgba(255,107,107,0.1);
+    border-left-color: var(--shein-accent);
+    color: var(--shein-accent);
+}
+
+.shein-sidebar-item i {
+    margin-right: 0.75rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* Main content style SHEIN */
+.shein-main-content {
+    margin-left: 280px;
+    padding: 2rem;
+    min-height: calc(100vh - 80px);
+    background: var(--shein-secondary);
+}
+
+/* Cards style SHEIN */
+.shein-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid var(--shein-light);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+}
+
+.shein-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.shein-card-header {
+    background: linear-gradient(135deg, var(--shein-primary), #333);
+    color: white;
+    padding: 1.5rem 2rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-bottom: 3px solid var(--shein-accent);
+}
+
+.shein-card-body {
+    padding: 2rem;
+}
+
+/* Stats cards style SHEIN */
+.shein-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.shein-stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid var(--shein-light);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.shein-stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--shein-accent), var(--shein-info));
+}
+
+.shein-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.shein-stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--shein-accent), var(--shein-info));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.shein-stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--shein-primary);
+    margin-bottom: 0.5rem;
+}
+
+.shein-stat-label {
+    color: var(--shein-gray);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Tables style SHEIN */
+.shein-table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid var(--shein-light);
+    overflow: hidden;
+}
+
+.shein-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.shein-table thead {
+    background: var(--shein-primary);
+    color: white;
+}
+
+.shein-table th {
+    padding: 1.2rem 1.5rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.shein-table td {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--shein-light);
+    vertical-align: middle;
+}
+
+.shein-table tbody tr:hover {
+    background: var(--shein-light);
+}
+
+.shein-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Buttons style SHEIN */
+.shein-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.shein-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.shein-btn:hover::before {
+    left: 100%;
+}
+
+.shein-btn-primary {
+    background: var(--shein-primary);
+    color: white;
+}
+
+.shein-btn-primary:hover {
+    background: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.shein-btn-accent {
+    background: var(--shein-accent);
+    color: white;
+}
+
+.shein-btn-accent:hover {
+    background: #ff5252;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,107,107,0.3);
+}
+
+.shein-btn-outline {
+    background: transparent;
+    color: var(--shein-primary);
+    border: 2px solid var(--shein-primary);
+}
+
+.shein-btn-outline:hover {
+    background: var(--shein-primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.shein-btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
+/* Forms style SHEIN */
+.shein-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.shein-form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--shein-primary);
+    font-size: 0.9rem;
+}
+
+.shein-form-control {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid var(--shein-light);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.shein-form-control:focus {
+    outline: none;
+    border-color: var(--shein-accent);
+    box-shadow: 0 0 0 3px rgba(255,107,107,0.1);
+}
+
+/* Badges style SHEIN */
+.shein-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.shein-badge-success {
+    background: rgba(40,167,69,0.1);
+    color: var(--shein-success);
+}
+
+.shein-badge-danger {
+    background: rgba(220,53,69,0.1);
+    color: #dc3545;
+}
+
+.shein-badge-warning {
+    background: rgba(255,193,7,0.1);
+    color: var(--shein-warning);
+}
+
+/* Product cards style SHEIN */
+.shein-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.shein-product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid var(--shein-light);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.shein-product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+}
+
+.shein-product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: var(--shein-light);
+}
+
+.shein-product-info {
+    padding: 1.5rem;
+}
+
+.shein-product-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--shein-primary);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.shein-product-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--shein-accent);
+    margin-bottom: 1rem;
+}
+
+.shein-product-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Animations SHEIN */
+@keyframes sheinFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.shein-fade-in {
+    animation: sheinFadeIn 0.6s ease-out;
+}
+
+/* Responsive SHEIN */
+@media (max-width: 768px) {
+    .shein-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .shein-sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .shein-main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .shein-navbar {
+        padding: 1rem;
+    }
+    
+    .shein-nav-menu {
+        display: none;
+    }
+    
+    .shein-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .shein-product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .shein-table {
+        font-size: 0.9rem;
+    }
+    
+    .shein-table th,
+    .shein-table td {
+        padding: 0.8rem;
+    }
+}
+
+/* Loading animation SHEIN */
+.shein-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: sheinSpin 1s linear infinite;
+}
+
+@keyframes sheinSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Toggle menu mobile */
+.shein-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .shein-menu-toggle {
+        display: block;
+    }
+}

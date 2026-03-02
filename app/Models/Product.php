@@ -2,28 +2,46 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'name',
         'description',
         'price',
-        'cost_price',
         'stock',
-        'min_stock',
         'sku',
+        'category_id',
         'image',
-        'is_active',
-        'category_id'
+        'is_active'
     ];
 
-    public function category()
+    protected $casts = [
+        'price' => 'decimal:2',
+        'is_active' => 'boolean'
+    ];
+
+    /**
+     * Obtenir la catégorie du produit
+     */
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
+    /**
+     * Obtenir les mouvements de stock
+     */
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(StockMovement::class);
+    }
 
     /**
      * Obtenir l'URL complète de l'image
@@ -34,7 +52,6 @@ class Product extends Model
             return asset($this->image);
         }
         
-        // Image par défaut si aucune image
         return asset('images/default-product.png');
     }
     
@@ -65,53 +82,5 @@ class Product extends Model
             'gif' => 'image/gif',
             default => 'image/jpeg'
         };
-    }
-    
-    /**
-     * Obtenir les attributs pour la balise img
-     */
-    public function getImageAttributes()
-    {
-        $attributes = [
-            'src' => $this->image_url,
-            'alt' => $this->name,
-            'loading' => 'lazy'
-        ];
-        
-        // Attributs spécifiques pour SVG
-        if ($this->isSvgImage()) {
-            $attributes['width'] = '100%';
-            $attributes['height'] = '100%';
-            $attributes['style'] = 'max-width: 100%; max-height: 100%; object-fit: contain;';
-        } else {
-            $attributes['style'] = '
-                max-width: 100%;
-                max-height: 100%;
-                object-fit: cover;
-                transition: transform 0.3s ease;
-            ';
-            $attributes['onerror'] = '
-                this.onerror=null; 
-                this.style.display=\'none\'; 
-                this.parentElement.querySelector(\'.fallback-image-' . $this->id . '\').style.display=\'block\';
-            ';
-        }
-        
-        return $attributes;
-    }
-
-        public function stockMovements()
-    {
-        return $this->hasMany(StockMovement::class);
-    }
-
-    public function orderItems()
-    {
-        return $this->hasMany(OrderItem::class);
-    }
-
-    public function isLowStock()
-    {
-        return $this->stock <= $this->min_stock;
     }
 }

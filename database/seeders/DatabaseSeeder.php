@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Database\Seeders\CustomerSeeder;
 use Database\Seeders\EcommerceSeeder;
 
 class DatabaseSeeder extends Seeder
@@ -12,7 +13,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([\n        CustomerSeeder::class,
+        $this->call([
+            CustomerSeeder::class,
             EcommerceSeeder::class,
         ]);
     }
